@@ -1,0 +1,12 @@
+{
+  "name":"Нур аль-Кираа — Свет чтения",
+  "short_name":"Нур аль-Кираа",
+  "description":"Бесплатная начальная школа правильного чтения Корана",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#041d1a",
+  "theme_color":"#0b3d35",
+  "lang":"ru",
+  "dir":"ltr",
+  "icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
