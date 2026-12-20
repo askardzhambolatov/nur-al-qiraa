@@ -16,7 +16,10 @@
       <span class="logo-mark" lang="ar">ن</span>
       <span><strong>Нур аль-Кираа</strong><small lang="ar" dir="rtl">نور القراءة</small></span>
     </a>
-    <button class="install-button" id="installButton" type="button" hidden>Установить</button>
+    <div class="header-actions">
+      <label class="language-picker" aria-label="Language"><span>🌐</span><select id="languageSelect"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></label>
+      <button class="install-button" id="installButton" type="button" hidden data-i18n="install">Установить</button>
+    </div>
   </header>
 
   <main>
@@ -24,12 +27,12 @@
       <img src="assets/quran-moon.webp" alt="Открытый Коран под полумесяцем">
       <div class="cover-shade"></div>
       <div class="cover-content">
-        <p class="eyebrow">Бесплатная начальная школа</p>
+        <p class="eyebrow" data-i18n="school">Бесплатная начальная школа</p>
         <h1>Нур аль-Кираа</h1>
         <p class="arabic-title" lang="ar" dir="rtl">نُورُ الْقِرَاءَةِ</p>
-        <p class="tagline">Свет чтения · первые шаги к правильному чтению Корана</p>
-        <a class="primary-button" href="#revelation">Открыть предисловие</a>
-        <p class="free-note">Без оплаты · для телефона и ноутбука</p>
+        <p class="tagline" data-i18n="tagline">Свет чтения · первые шаги к правильному чтению Корана</p>
+        <a class="primary-button" href="#revelation" data-i18n="preface">Открыть предисловие</a>
+        <p class="free-note" data-i18n="free">Без оплаты · для телефона и ноутбука</p>
       </div>
       <a class="scroll-cue" href="#revelation" aria-label="Перейти ниже">⌄</a>
     </section>
@@ -91,32 +94,75 @@
     <section class="learning section" id="lessons">
       <div class="section-number">02</div>
       <div class="section-copy">
-        <p class="eyebrow green">Учимся поэтапно</p>
-        <h2>От первой буквы к уверенному чтению</h2>
-        <p class="intro">Короткие уроки, прослушивание, повторение и проверка. Ученик движется в своём темпе.</p>
+        <p class="eyebrow green" data-i18n="learnStep">Учимся поэтапно</p>
+        <h2 data-i18n="learnTitle">От первой буквы к уверенному чтению</h2>
+        <p class="intro" data-i18n="learnIntro">Короткие уроки, прослушивание, повторение и проверка. Ученик движется в своём темпе.</p>
       </div>
       <div class="path-grid">
-        <article><span>1</span><h3>Алфавит</h3><p>28 букв, их названия и правильное произношение.</p><button data-open-lesson="0">Начать урок</button></article>
-        <article><span>2</span><h3>Огласовки</h3><p>Фатха, касра, дамма и сукун на простых примерах.</p><button data-open-lesson="1">Посмотреть</button></article>
-        <article><span>3</span><h3>Соединение</h3><p>Как меняется форма буквы в начале, середине и конце.</p><button data-open-lesson="2">Скоро</button></article>
-        <article><span>4</span><h3>Проверка</h3><p>Запись голоса, учебная подсказка и итоговое задание.</p><button data-open-lesson="3">Скоро</button></article>
+        <article><span>1</span><h3 data-i18n="alphabet">Алфавит</h3><p data-i18n="alphabetDesc">28 букв, их названия и правильное произношение.</p><button data-open-lesson="0" data-i18n="start">Начать урок</button></article>
+        <article><span>2</span><h3 data-i18n="vowels">Огласовки</h3><p data-i18n="vowelsDesc">Фатха, касра, дамма и сукун на простых примерах.</p><button data-open-lesson="1" data-i18n="view">Посмотреть</button></article>
+        <article><span>3</span><h3 data-i18n="joining">Слова и соединение</h3><p data-i18n="joiningDesc">Форма букв в слове и пошаговое чтение.</p><button data-open-lesson="2" data-i18n="soon">Начать</button></article>
+        <article><span>4</span><h3 data-i18n="check">Проверка</h3><p data-i18n="checkDesc">Запись голоса, учебная подсказка и итоговое задание.</p><button data-open-lesson="3" data-i18n="planned">Скоро</button></article>
       </div>
 
-      <div class="alphabet-panel" id="alphabetPanel" hidden>
-        <div class="panel-heading"><div><p class="eyebrow green">Урок 1</p><h3>Арабский алфавит</h3></div><button id="closePanel" aria-label="Закрыть">×</button></div>
-        <p>Нажмите на букву, послушайте её название и повторите вслух. Электронный голос — временная демонстрация.</p>
+      <div class="alphabet-panel lesson-panel" id="alphabetPanel" hidden>
+        <div class="panel-heading"><div><p class="eyebrow green" data-i18n="lesson1">Урок 1</p><h3 data-i18n="alphabetTitle">Арабский алфавит</h3></div><button data-close-panel aria-label="Закрыть">×</button></div>
+        <p data-i18n="tapLetter">Нажмите на букву, послушайте её название и повторите вслух.</p>
+        <div class="voice-preview"><div><strong data-i18n="voiceDemo">Пробный голос ИИ-учителя</strong><small data-i18n="voiceWarning">Пока это демонстрационный арабский голос устройства. Итоговое произношение утвердит хафиз Корана.</small></div><button id="voicePreview"><span>▶</span><b data-i18n="listenVoice">Послушать голос</b></button></div>
+        <div class="rate-controls"><button data-rate=".48"><span>🐢</span><b data-i18n="slow">Медленно</b></button><button class="selected" data-rate=".62"><span>▶</span><b data-i18n="normal">Обычно</b></button></div>
         <div class="alphabet" id="alphabet"></div>
-        <button class="complete-button" id="completeAlphabet">Отметить урок пройденным</button>
+        <div class="practice-actions">
+          <button class="teacher-button" data-repeat-teacher type="button">🔊 <span data-i18n="repeatTeacher">Повторить голос учителя</span></button>
+          <button class="record-button" data-recorder-start type="button">● <span data-i18n="recordVoice">Записать свой голос</span></button>
+        </div>
+        <div class="recorder" data-recorder hidden>
+          <p class="record-status" aria-live="polite" data-i18n="recorderReady">Нажмите запись и произнесите выбранную букву.</p>
+          <div class="recording-actions"><button data-recorder-stop type="button">■ <span data-i18n="stopRecord">Остановить</span></button><button data-recorder-delete type="button" hidden data-i18n="deleteRecord">Удалить запись</button></div>
+          <audio data-recorder-audio controls hidden></audio>
+          <small data-i18n="localOnly">Запись остаётся только на этом устройстве и никуда не отправляется.</small>
+        </div>
+        <button class="complete-button" id="completeAlphabet" data-i18n="complete">Отметить урок пройденным</button>
       </div>
 
-      <div class="vowel-panel" id="vowelPanel" hidden>
-        <div class="panel-heading"><div><p class="eyebrow green">Урок 2</p><h3>Первые огласовки</h3></div><button id="closeVowels" aria-label="Закрыть">×</button></div>
-        <p>Нажмите на пример, послушайте и повторите.</p>
+      <div class="vowel-panel lesson-panel" id="vowelPanel" hidden>
+        <div class="panel-heading"><div><p class="eyebrow green" data-i18n="lesson2">Урок 2</p><h3 data-i18n="vowelsTitle">Первые огласовки</h3></div><button data-close-panel aria-label="Закрыть">×</button></div>
+        <p data-i18n="tapExample">Нажмите на пример, послушайте и повторите.</p>
         <div class="vowels">
           <button data-sound="بَ"><b lang="ar">بَ</b><span>фатха · ба</span></button>
           <button data-sound="بِ"><b lang="ar">بِ</b><span>касра · би</span></button>
           <button data-sound="بُ"><b lang="ar">بُ</b><span>дамма · бу</span></button>
           <button data-sound="بْ"><b lang="ar">بْ</b><span>сукун · б</span></button>
+        </div>
+        <div class="practice-actions">
+          <button class="teacher-button" data-repeat-teacher type="button">🔊 <span data-i18n="repeatTeacher">Повторить голос учителя</span></button>
+          <button class="record-button" data-recorder-start type="button">● <span data-i18n="recordVoice">Записать свой голос</span></button>
+        </div>
+        <div class="recorder" data-recorder hidden>
+          <p class="record-status" aria-live="polite" data-i18n="recorderReady">Нажмите запись и произнесите выбранный пример.</p>
+          <div class="recording-actions"><button data-recorder-stop type="button">■ <span data-i18n="stopRecord">Остановить</span></button><button data-recorder-delete type="button" hidden data-i18n="deleteRecord">Удалить запись</button></div>
+          <audio data-recorder-audio controls hidden></audio>
+          <small data-i18n="localOnly">Запись остаётся только на этом устройстве и никуда не отправляется.</small>
+        </div>
+      </div>
+
+      <div class="word-panel lesson-panel" id="wordPanel" hidden>
+        <div class="panel-heading"><div><p class="eyebrow green" data-i18n="lesson3">Урок 3</p><h3 data-i18n="wordsTitle">Читаем слова по буквам</h3></div><button data-close-panel aria-label="Закрыть">×</button></div>
+        <p data-i18n="wordHelp">Нажмите на слово. Оно выделится целиком, а текущая буква будет подчёркнута золотым цветом. Нажмите ещё раз для повторения.</p>
+        <div class="words-grid">
+          <button class="word-card" data-word="رَبِّ"><b class="arabic-word" lang="ar" dir="rtl"></b><span>рабби</span><i>↻</i></button>
+          <button class="word-card" data-word="عِلْمًا"><b class="arabic-word" lang="ar" dir="rtl"></b><span>‘ильман</span><i>↻</i></button>
+          <button class="word-card" data-word="اقْرَأْ"><b class="arabic-word" lang="ar" dir="rtl"></b><span>икра’</span><i>↻</i></button>
+          <button class="word-card" data-word="الْقُرْآنَ"><b class="arabic-word" lang="ar" dir="rtl"></b><span>аль-Кур’ан</span><i>↻</i></button>
+        </div>
+        <div class="practice-actions">
+          <button class="teacher-button" data-repeat-teacher type="button">🔊 <span data-i18n="repeatTeacher">Повторить голос учителя</span></button>
+          <button class="record-button" data-recorder-start type="button">● <span data-i18n="recordVoice">Записать свой голос</span></button>
+        </div>
+        <div class="recorder" data-recorder hidden>
+          <p class="record-status" aria-live="polite" data-i18n="recorderReady">Нажмите запись и прочитайте выбранное слово.</p>
+          <div class="recording-actions"><button data-recorder-stop type="button">■ <span data-i18n="stopRecord">Остановить</span></button><button data-recorder-delete type="button" hidden data-i18n="deleteRecord">Удалить запись</button></div>
+          <audio data-recorder-audio controls hidden></audio>
+          <small data-i18n="localOnly">Запись остаётся только на этом устройстве и никуда не отправляется.</small>
         </div>
       </div>
     </section>
